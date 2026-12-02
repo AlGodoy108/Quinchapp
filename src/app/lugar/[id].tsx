@@ -48,9 +48,11 @@ export default function PantallaDetalleLugar() {
     if (!tieneUbicacion(lugar)) {
       return;
     }
+    // Modo "indicaciones" de Google Maps: sin punto de partida usa la ubicación actual
+    // de la persona y dibuja la ruta hasta el lugar (incluye transbordadores a las islas)
     const { latitude, longitude } = lugar.coordenadas;
     Linking.openURL(
-      `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`,
+      `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`,
     ).catch(() => {});
   };
 

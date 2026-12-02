@@ -1,28 +1,75 @@
 import { obtenerCategoria } from '@/constantes/categorias';
+import { ISLAS, type Isla } from '@/constantes/islas';
 import datosLugares from '@/constantes/lugares.json';
 import type { Lugar } from '@/tipos/lugar';
-import { normalizarTexto } from '@/utilidades/normalizarTexto';
+import {
+  coincideBusqueda,
+  limpiarParaBusqueda,
+  palabrasDeBusqueda,
+} from '@/utilidades/buscarTexto';
 
 // lugares.json se genera desde el Excel con "npm run datos" (herramientas/generar-lugares.ts).
 // No lo edites a mano: cambia el Excel y vuelve a correr el comando.
 const LUGARES = datosLugares as Lugar[];
 
+// "isla" sola no dice cuál isla: muestra todas, pero no filtra lugares por isla
+const PALABRAS_ISLA = new Set(['isla', 'islas']);
+
 type FiltroLugares = {
   categoriaId?: string;
   busqueda?: string;
+  islaId?: string;
 };
 
+// Isla en que está un lugar, según su dirección ("Rampa de Achao, Isla Caguach" → Caguach).
+// Primero se revisan las islas chicas: Achao aparece en direcciones de otras islas.
+export function obtenerIslaDeLugar(lugar: Lugar): Isla | undefined {
+  const direccion = ` ${limpiarParaBusqueda(lugar.direccion ?? '')} `;
+  const enDireccion = (isla: Isla) =>
+    isla.localidades.some((localidad) => direccion.includes(` ${localidad} `));
+  return (
+    ISLAS.find((isla) => isla.id !== 'quinchao' && enDireccion(isla)) ?? ISLAS.find(enDireccion)
+  );
+}
+
+// Islas que coinciden con lo que se escribió en el buscador
+export function buscarIslas(busqueda: string) {
+  const palabras = palabrasDeBusqueda(busqueda);
+  if (palabras.length === 0) {
+    return [];
+  }
+  const especificas = palabras.filter((palabra) => !PALABRAS_ISLA.has(palabra));
+  return ISLAS.filter((isla) => coincideBusqueda(especificas, [isla.nombre]));
+}
+
+// Islas nombradas con su nombre ("llingua"), no solo con la palabra "isla"
+function islasNombradas(busqueda: string) {
+  const tieneNombre = palabrasDeBusqueda(busqueda).some((palabra) => !PALABRAS_ISLA.has(palabra));
+  return tieneNombre ? buscarIslas(busqueda) : [];
+}
+
 // Cuando exista una API o base de datos, solo hay que cambiar este archivo
-export function obtenerLugares({ categoriaId, busqueda }: FiltroLugares = {}) {
-  const texto = normalizarTexto(busqueda ?? '');
+export function obtenerLugares({ categoriaId, busqueda, islaId }: FiltroLugares = {}) {
+  const palabras = palabrasDeBusqueda(busqueda ?? '');
+  // Buscar "Caguach" también trae los lugares que están en esa isla
+  const islas = islasNombradas(busqueda ?? '');
 
   return LUGARES.filter((lugar) => {
     if (categoriaId && lugar.categoriaId !== categoriaId) {
       return false;
     }
-    const nombreCategoria = obtenerCategoria(lugar.categoriaId)?.nombre ?? '';
-    return [lugar.nombre, nombreCategoria, lugar.subcategoria ?? '', lugar.direccion ?? ''].some(
-      (campo) => normalizarTexto(campo).includes(texto),
+    const isla = obtenerIslaDeLugar(lugar);
+    if (islaId && isla?.id !== islaId) {
+      return false;
+    }
+    const nombreCategoria = obtenerCategoria(lugar.categoriaId)?.nombre;
+    return (
+      coincideBusqueda(palabras, [
+        lugar.nombre,
+        nombreCategoria,
+        lugar.subcategoria,
+        lugar.direccion,
+      ]) || islas.some((buscada) => buscada.id === isla?.id)
     );
   });
 }

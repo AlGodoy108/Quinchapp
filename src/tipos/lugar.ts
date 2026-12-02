@@ -27,6 +27,12 @@ export type Coordenadas = {
   longitude: number;
 };
 
+// Zona visible del mapa: centro y cuánto se ve alrededor (en grados)
+export type RegionMapa = Coordenadas & {
+  latitudeDelta: number;
+  longitudeDelta: number;
+};
+
 export type Contacto = {
   telefono?: string;
   whatsapp?: string;

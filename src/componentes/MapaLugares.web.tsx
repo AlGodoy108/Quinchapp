@@ -4,15 +4,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EstadoVacio } from '@/componentes/EstadoVacio';
 import { FilaLugar } from '@/componentes/FilaLugar';
 import { COLORES, ESPACIOS, TIPOGRAFIA } from '@/constantes/tema';
-import type { Lugar } from '@/tipos/lugar';
+import type { Lugar, RegionMapa } from '@/tipos/lugar';
 
 type Props = {
   lugares: Lugar[];
   alAbrirLugar: (lugar: Lugar) => void;
+  // En web no hay mapa que mover: el enfoque se ignora
+  enfoque?: RegionMapa;
+  textoVacio?: string;
 };
 
 // react-native-maps no funciona en web: aquí solo se muestra la lista como reemplazo
-export function MapaLugares({ lugares, alAbrirLugar }: Props) {
+export function MapaLugares({ lugares, alAbrirLugar, textoVacio }: Props) {
   const margenes = useSafeAreaInsets();
 
   return (
@@ -24,7 +27,7 @@ export function MapaLugares({ lugares, alAbrirLugar }: Props) {
       {lugares.length === 0 ? (
         <EstadoVacio
           titulo="No hay lugares para mostrar"
-          descripcion="Todavía no hay lugares registrados en esta categoría."
+          descripcion={textoVacio ?? 'Todavía no hay lugares registrados en esta categoría.'}
         />
       ) : (
         lugares.map((lugar) => (

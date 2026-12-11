@@ -1,5 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Boton } from '@/componentes/Boton';
 import { EstadoVacio } from '@/componentes/EstadoVacio';
@@ -16,11 +17,16 @@ import { TEXTOS_PENDIENTES, textoONada, tieneUbicacion } from '@/utilidades/dato
 
 export default function PantallaDetalleLugar() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  // Espacio de la barra de navegación del teléfono: es más alto con botones y casi nada con gestos
+  const margenes = useSafeAreaInsets();
   const lugar = obtenerLugarPorId(id);
 
   if (!lugar) {
     return (
-      <ScrollView style={estilos.pantalla} contentContainerStyle={estilos.centrado}>
+      <ScrollView
+        style={estilos.pantalla}
+        contentContainerStyle={[estilos.centrado, { paddingBottom: margenes.bottom + ESPACIOS.l }]}
+      >
         <Stack.Screen options={{ title: 'Lugar no encontrado' }} />
         <EstadoVacio
           titulo="No encontramos este lugar"
@@ -55,7 +61,10 @@ export default function PantallaDetalleLugar() {
   };
 
   return (
-    <ScrollView style={estilos.pantalla} contentContainerStyle={estilos.contenido}>
+    <ScrollView
+      style={estilos.pantalla}
+      contentContainerStyle={[estilos.contenido, { paddingBottom: margenes.bottom + ESPACIOS.xxl }]}
+    >
       <Stack.Screen options={{ title: lugar.nombre }} />
 
       {/* 1. Información del lugar */}
@@ -153,7 +162,6 @@ const estilos = StyleSheet.create({
   contenido: {
     gap: ESPACIOS.l,
     padding: ESPACIOS.l,
-    paddingBottom: ESPACIOS.xxl,
   },
   seccion: {
     gap: ESPACIOS.s,

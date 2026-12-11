@@ -1,13 +1,19 @@
 import { router, Stack } from 'expo-router';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Boton } from '@/componentes/Boton';
 import { BORDES, COLORES, ESPACIOS, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
 
 // Se muestra cuando se abre una ruta que no existe (error 404)
 export default function PantallaNoEncontrada() {
+  // Espacio de la barra de navegación del teléfono: es más alto con botones y casi nada con gestos
+  const margenes = useSafeAreaInsets();
   return (
-    <ScrollView style={estilos.pantalla} contentContainerStyle={estilos.contenido}>
+    <ScrollView
+      style={estilos.pantalla}
+      contentContainerStyle={[estilos.contenido, { paddingBottom: margenes.bottom + ESPACIOS.xxl }]}
+    >
       <Stack.Screen options={{ title: 'Página no encontrada' }} />
 
       <View style={estilos.tarjetaImagen}>

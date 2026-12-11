@@ -106,6 +106,18 @@ export const COLORES = {
   estrella: PALETA.amarillo[500],
 };
 
+// Colores oficiales de cada marca, para sus logos en los botones de contacto.
+// No vienen del Figma: son los que pide cada red social para su logo.
+export const COLORES_MARCAS = {
+  whatsapp: '#25D366',
+  instagram: '#E4405F',
+  facebook: '#1877F2',
+  tiktok: '#000000',
+  youtube: '#FF0000',
+  x: '#000000',
+  linkedin: '#0A66C2',
+};
+
 // Poppins en sus tres pesos. Cada peso es una familia distinta: no uses fontWeight.
 export const FUENTES = {
   regular: 'Poppins_400Regular',

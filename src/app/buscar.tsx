@@ -49,7 +49,7 @@ export default function PantallaBuscar() {
 
       <FlatList
         style={estilos.lista}
-        contentContainerStyle={estilos.contenido}
+        contentContainerStyle={[estilos.contenido, { paddingBottom: margenes.bottom + ESPACIOS.l }]}
         data={resultados}
         keyExtractor={(lugar) => lugar.id}
         // Permite tocar un resultado sin tener que cerrar antes el teclado
@@ -108,7 +108,6 @@ const estilos = StyleSheet.create({
   contenido: {
     gap: ESPACIOS.s,
     paddingHorizontal: ESPACIOS.l,
-    paddingBottom: ESPACIOS.l,
   },
   conteo: {
     ...TIPOGRAFIA.pequeno,

@@ -54,27 +54,103 @@ function soloDigitos(telefono: string) {
   return telefono.replace(/[^\d+]/g, '');
 }
 
-export function contactoDisponible(contacto: Contacto | undefined) {
+export type TipoContacto =
+  | 'telefono'
+  | 'whatsapp'
+  | 'correo'
+  | 'sitioWeb'
+  | 'instagram'
+  | 'facebook'
+  | 'tiktok'
+  | 'youtube'
+  | 'x'
+  | 'linkedin'
+  | 'redSocial';
+
+export type EnlaceContacto = {
+  tipo: TipoContacto;
+  texto: string;
+  // Lo que se lee en voz alta (número, correo o dirección completa)
+  detalle: string;
+  enlace: string;
+};
+
+// Cada red social se reconoce por el dominio de su enlace
+const REDES_SOCIALES: { tipo: TipoContacto; texto: string; dominio: RegExp }[] = [
+  { tipo: 'instagram', texto: 'Instagram', dominio: /(^|\.)(instagram\.com|instagr\.am)/ },
+  { tipo: 'facebook', texto: 'Facebook', dominio: /(^|\.)(facebook\.com|fb\.com|fb\.me)/ },
+  { tipo: 'tiktok', texto: 'TikTok', dominio: /(^|\.)tiktok\.com/ },
+  { tipo: 'youtube', texto: 'YouTube', dominio: /(^|\.)(youtube\.com|youtu\.be)/ },
+  { tipo: 'x', texto: 'X', dominio: /(^|\.)(twitter\.com|x\.com)/ },
+  { tipo: 'linkedin', texto: 'LinkedIn', dominio: /(^|\.)linkedin\.com/ },
+];
+
+function dominio(enlace: string) {
+  return enlace
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .split('/')[0];
+}
+
+// La celda de redes puede traer varios enlaces separados por coma, espacio o salto de línea
+function enlacesRedesSociales(redesSociales: string | undefined): EnlaceContacto[] {
+  if (!redesSociales) {
+    return [];
+  }
+  return redesSociales
+    .split(/[\s,;|]+/)
+    .filter((parte) => parte.includes('.'))
+    .map((parte) => {
+      const enlace = comoEnlace(parte) as string;
+      const red = REDES_SOCIALES.find(({ dominio: patron }) => patron.test(dominio(enlace)));
+      return {
+        tipo: red?.tipo ?? 'redSocial',
+        texto: red?.texto ?? 'Red social',
+        detalle: parte,
+        enlace,
+      };
+    });
+}
+
+// Botones de contacto de la ficha, en orden: llamar, WhatsApp, redes, correo y sitio web.
+// Solo aparecen los que tienen dato.
+export function enlacesContacto(contacto: Contacto | undefined): EnlaceContacto[] {
   const telefono = textoONada(contacto?.telefono);
   const whatsapp = textoONada(contacto?.whatsapp) ?? telefono;
   const email = textoONada(contacto?.email);
   const sitioWeb = textoONada(contacto?.sitioWeb);
-  const redesSociales = textoONada(contacto?.redesSociales);
+  const enlaces: EnlaceContacto[] = [];
 
-  return {
-    telefono,
-    email,
-    sitioWeb,
-    enlaceLlamar: telefono ? `tel:${soloDigitos(telefono)}` : undefined,
-    enlaceWhatsapp: whatsapp
-      ? `https://wa.me/${soloDigitos(whatsapp).replace('+', '')}`
-      : undefined,
-    enlaceEmail: email ? `mailto:${email}` : undefined,
-    redesSociales,
-    enlaceSitioWeb: comoEnlace(sitioWeb),
-    enlaceRedesSociales: comoEnlace(redesSociales),
-    hayAlguno: Boolean(telefono || whatsapp || email || sitioWeb || redesSociales),
-  };
+  if (telefono) {
+    enlaces.push({
+      tipo: 'telefono',
+      texto: 'Llamar',
+      detalle: telefono,
+      enlace: `tel:${soloDigitos(telefono)}`,
+    });
+  }
+  if (whatsapp) {
+    enlaces.push({
+      tipo: 'whatsapp',
+      texto: 'WhatsApp',
+      detalle: whatsapp,
+      enlace: `https://wa.me/${soloDigitos(whatsapp).replace('+', '')}`,
+    });
+  }
+  enlaces.push(...enlacesRedesSociales(textoONada(contacto?.redesSociales)));
+  if (email) {
+    enlaces.push({ tipo: 'correo', texto: 'Correo', detalle: email, enlace: `mailto:${email}` });
+  }
+  if (sitioWeb) {
+    enlaces.push({
+      tipo: 'sitioWeb',
+      texto: 'Sitio web',
+      detalle: sitioWeb,
+      enlace: comoEnlace(sitioWeb) as string,
+    });
+  }
+  return enlaces;
 }
 
 // Mensajes que se muestran en lugar del dato faltante (iguales al Figma)

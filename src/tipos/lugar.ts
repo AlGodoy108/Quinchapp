@@ -1,6 +1,7 @@
 import type { NombreIcono } from '@/constantes/iconos';
 
-// Las mismas 12 categorías de la columna "categoria" del Excel de oferta turística
+// Las 12 categorías de la columna "categoria" del Excel de oferta turística,
+// más los puntos verdes, que vienen del KMZ de la Municipalidad
 export type IdCategoria =
   | 'camping'
   | 'cabanas'
@@ -13,18 +14,28 @@ export type IdCategoria =
   | 'excursiones'
   | 'artesania'
   | 'fiestas-eventos'
-  | 'transporte';
+  | 'transporte'
+  | 'puntos-verdes';
 
 export type Categoria = {
   id: IdCategoria;
-  nombre: string;
+  // El nombre visible está en src/constantes/textos.ts (categorias), en cada idioma
   icono: NombreIcono;
   colorMapa: string;
+  // false en categorías que no son negocios (ej. puntos verdes): la ficha no muestra
+  // precio, calificación ni contacto comercial
+  comercial?: boolean;
 };
 
 export type Coordenadas = {
   latitude: number;
   longitude: number;
+};
+
+// Zona visible del mapa: centro y cuánto se ve alrededor (en grados)
+export type RegionMapa = Coordenadas & {
+  latitudeDelta: number;
+  longitudeDelta: number;
 };
 
 export type Contacto = {
@@ -51,6 +62,8 @@ export type Lugar = {
   capacidad?: string;
   // Servicios del lugar (en el Excel van separados por ";")
   servicios?: string[];
+  // Solo puntos verdes: lo que se puede reciclar ahí (ej. "Vidrio", "Latas de aluminio")
+  materiales?: string[];
   estrellas?: number;
   destacado: boolean;
   // URL de la foto. Si falta o no carga, se muestra la imagen del pudú
@@ -60,4 +73,11 @@ export type Lugar = {
   coordenadas?: Coordenadas;
   // false cuando las coordenadas son aproximadas o vienen de una fuente "Por verificar"
   ubicacionConfirmada?: boolean;
+  // Versión en inglés de los textos del lugar. Lo que falte se muestra en español.
+  en?: {
+    nombre?: string;
+    descripcion?: string;
+    subcategoria?: string;
+    horario?: string;
+  };
 };

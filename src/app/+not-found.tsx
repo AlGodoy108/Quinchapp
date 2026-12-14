@@ -4,9 +4,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Boton } from '@/componentes/Boton';
 import { BORDES, COLORES, ESPACIOS, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 
 // Se muestra cuando se abre una ruta que no existe (error 404)
 export default function PantallaNoEncontrada() {
+  const { t } = useIdioma();
+
   // Espacio de la barra de navegación del teléfono: es más alto con botones y casi nada con gestos
   const margenes = useSafeAreaInsets();
   return (
@@ -14,27 +17,24 @@ export default function PantallaNoEncontrada() {
       style={estilos.pantalla}
       contentContainerStyle={[estilos.contenido, { paddingBottom: margenes.bottom + ESPACIOS.xxl }]}
     >
-      <Stack.Screen options={{ title: 'Página no encontrada' }} />
+      <Stack.Screen options={{ title: t.noEncontrada.titulo }} />
 
       <View style={estilos.tarjetaImagen}>
         <Image
           source={require('../../assets/Base/Pudu-404.jpg')}
           style={estilos.imagen}
           resizeMode="contain"
-          accessibilityLabel="Pudú triste sentado"
+          accessibilityLabel={t.general.imagenPudu}
         />
       </View>
 
       <View style={estilos.textos}>
-        <Text style={estilos.etiqueta}>Error 404</Text>
-        <Text style={estilos.titulo}>¡Ups! Te perdiste</Text>
-        <Text style={estilos.descripcion}>
-          La página que buscas no existe o cambió de lugar. Vuelve al inicio para seguir
-          descubriendo Quinchao.
-        </Text>
+        <Text style={estilos.etiqueta}>{t.noEncontrada.etiqueta}</Text>
+        <Text style={estilos.titulo}>{t.noEncontrada.mensaje}</Text>
+        <Text style={estilos.descripcion}>{t.noEncontrada.descripcion}</Text>
       </View>
 
-      <Boton texto="Volver al inicio" alPresionar={() => router.replace('/')} />
+      <Boton texto={t.noEncontrada.volverAlInicio} alPresionar={() => router.replace('/')} />
     </ScrollView>
   );
 }

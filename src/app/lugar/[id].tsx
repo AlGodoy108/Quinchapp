@@ -9,16 +9,25 @@ import { Icono } from '@/componentes/Icono';
 import { ImagenLugar } from '@/componentes/ImagenLugar';
 import { MapaLugar } from '@/componentes/MapaLugar';
 import { TarjetaContacto } from '@/componentes/TarjetaContacto';
-import { obtenerCategoria } from '@/constantes/categorias';
+import { esComercial, obtenerCategoria } from '@/constantes/categorias';
 import type { NombreIcono } from '@/constantes/iconos';
 import { BORDES, COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
 import { obtenerLugarPorId } from '@/servicios/lugares';
-import { TEXTOS_PENDIENTES, textoONada, tieneUbicacion } from '@/utilidades/datosLugar';
+import { useIdioma } from '@/hooks/useIdioma';
+import { textoONada, tieneUbicacion } from '@/utilidades/datosLugar';
 
 export default function PantallaDetalleLugar() {
   const { id } = useLocalSearchParams<{ id: string }>();
   // Espacio de la barra de navegación del teléfono: es más alto con botones y casi nada con gestos
   const margenes = useSafeAreaInsets();
+  const {
+    idioma,
+    t,
+    nombreCategoria,
+    textoLugar,
+    materiales: materialesDe,
+    nombreLugar,
+  } = useIdioma();
   const lugar = obtenerLugarPorId(id);
 
   if (!lugar) {
@@ -27,11 +36,11 @@ export default function PantallaDetalleLugar() {
         style={estilos.pantalla}
         contentContainerStyle={[estilos.centrado, { paddingBottom: margenes.bottom + ESPACIOS.l }]}
       >
-        <Stack.Screen options={{ title: 'Lugar no encontrado' }} />
+        <Stack.Screen options={{ title: t.ficha.noEncontradoTitulo }} />
         <EstadoVacio
-          titulo="No encontramos este lugar"
-          descripcion="Puede que se haya eliminado o que el enlace no sea correcto."
-          textoBoton="Ver todos los lugares"
+          titulo={t.ficha.noEncontradoMensaje}
+          descripcion={t.ficha.noEncontradoDescripcion}
+          textoBoton={t.general.verTodosLosLugares}
           alPresionarBoton={() =>
             router.replace({ pathname: '/lugares', params: { categoria: '', busqueda: '' } })
           }
@@ -41,12 +50,19 @@ export default function PantallaDetalleLugar() {
   }
 
   const categoria = obtenerCategoria(lugar.categoriaId);
-  const descripcion = textoONada(lugar.descripcion);
-  const horario = textoONada(lugar.horario);
+  const nombre = nombreLugar(lugar);
+  const descripcion = textoONada(textoLugar(lugar, 'descripcion'));
+  const horario = textoONada(textoLugar(lugar, 'horario'));
   const direccion = textoONada(lugar.direccion);
   const precio = textoONada(lugar.precio);
   const capacidad = textoONada(lugar.capacidad);
   const servicios = (lugar.servicios ?? []).filter((servicio) => textoONada(servicio));
+  const materiales = materialesDe(lugar);
+  // Los puntos verdes no son negocios: sin precio, calificación ni contacto comercial
+  const comercial = esComercial(lugar.categoriaId);
+  // En inglés, avisa cuando la información del lugar (que viene del Excel) está solo en español
+  const soloEnEspanol =
+    idioma === 'en' && Boolean(textoONada(lugar.descripcion)) && !textoONada(lugar.en?.descripcion);
   const conUbicacion = tieneUbicacion(lugar);
   const ubicacionSinConfirmar = conUbicacion && lugar.ubicacionConfirmada === false;
 
@@ -54,9 +70,11 @@ export default function PantallaDetalleLugar() {
     if (!tieneUbicacion(lugar)) {
       return;
     }
+    // Modo "indicaciones" de Google Maps: sin punto de partida usa la ubicación actual
+    // de la persona y dibuja la ruta hasta el lugar (incluye transbordadores a las islas)
     const { latitude, longitude } = lugar.coordenadas;
     Linking.openURL(
-      `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`,
+      `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`,
     ).catch(() => {});
   };
 
@@ -65,47 +83,50 @@ export default function PantallaDetalleLugar() {
       style={estilos.pantalla}
       contentContainerStyle={[estilos.contenido, { paddingBottom: margenes.bottom + ESPACIOS.xxl }]}
     >
-      <Stack.Screen options={{ title: lugar.nombre }} />
+      <Stack.Screen options={{ title: nombre }} />
 
       {/* 1. Información del lugar */}
       <View style={estilos.tarjeta}>
         {categoria && (
           <Text style={estilos.categoria}>
-            {[categoria.nombre, lugar.subcategoria].filter(Boolean).join(' · ')}
+            {[nombreCategoria(categoria.id), textoLugar(lugar, 'subcategoria')]
+              .filter(Boolean)
+              .join(' · ')}
           </Text>
         )}
-        <Text style={estilos.nombre}>{lugar.nombre}</Text>
-        <Estrellas valor={lugar.estrellas} />
+        <Text style={estilos.nombre}>{nombre}</Text>
+        {comercial && <Estrellas valor={lugar.estrellas} />}
 
-        <Dato icono="horario" texto={horario} pendiente={TEXTOS_PENDIENTES.horario} />
-        <Dato icono="precio" texto={precio} pendiente={TEXTOS_PENDIENTES.precio} />
+        {materiales.length > 0 && (
+          <Dato icono="puntosVerdes" texto={t.ficha.recibe(materiales.join(', '))} pendiente="" />
+        )}
+        <Dato icono="horario" texto={horario} pendiente={t.pendientes.horario} />
+        {comercial && <Dato icono="precio" texto={precio} pendiente={t.pendientes.precio} />}
         <Dato
           icono={conUbicacion ? 'ubicacion' : 'sinUbicacion'}
           texto={direccion}
-          pendiente={conUbicacion ? TEXTOS_PENDIENTES.direccion : TEXTOS_PENDIENTES.sinUbicacion}
+          pendiente={conUbicacion ? t.pendientes.direccion : t.pendientes.sinUbicacion}
         />
       </View>
 
       {/* 2. Mapa con el punto del lugar */}
       <View style={estilos.seccion}>
-        <Text style={estilos.tituloSeccion}>Ubicación</Text>
+        <Text style={estilos.tituloSeccion}>{t.ficha.ubicacion}</Text>
         <MapaLugar
           coordenadas={conUbicacion ? lugar.coordenadas : undefined}
           aproximada={ubicacionSinConfirmar}
           colorPunto={categoria?.colorMapa}
-          nombre={lugar.nombre}
+          nombre={nombre}
           alPresionar={abrirComoLlegar}
         />
         {ubicacionSinConfirmar && (
           <View style={estilos.aviso}>
             <Icono nombre="aviso" tamano={ICONO.pequeno} color={COLORES.sobreSecundario} />
-            <Text style={estilos.textoAviso}>
-              {TEXTOS_PENDIENTES.ubicacion}: el punto en el mapa es aproximado.
-            </Text>
+            <Text style={estilos.textoAviso}>{t.ficha.ubicacionAproximada}</Text>
           </View>
         )}
         <Boton
-          texto={conUbicacion ? 'Cómo llegar' : 'Ubicación no disponible'}
+          texto={conUbicacion ? t.ficha.comoLlegar : t.ficha.ubicacionNoDisponible}
           icono={conUbicacion ? 'ubicacion' : 'sinUbicacion'}
           deshabilitado={!conUbicacion}
           alPresionar={abrirComoLlegar}
@@ -114,23 +135,29 @@ export default function PantallaDetalleLugar() {
 
       {/* 3. Imágenes */}
       <View style={estilos.seccion}>
-        <Text style={estilos.tituloSeccion}>Fotos</Text>
-        <ImagenLugar foto={lugar.foto} nombreLugar={lugar.nombre} />
+        <Text style={estilos.tituloSeccion}>{t.ficha.fotos}</Text>
+        <ImagenLugar foto={lugar.foto} nombreLugar={nombre} />
       </View>
 
       {/* 4. Información general */}
       <View style={estilos.seccion}>
-        <Text style={estilos.tituloSeccion}>Información general</Text>
+        <Text style={estilos.tituloSeccion}>{t.ficha.informacionGeneral}</Text>
         <View style={estilos.tarjeta}>
+          {soloEnEspanol && (
+            <View style={estilos.dato}>
+              <Icono nombre="idioma" tamano={ICONO.pequeno + 2} color={COLORES.textoSecundario} />
+              <Text style={estilos.textoPendiente}>{t.ficha.soloEnEspanol}</Text>
+            </View>
+          )}
           <Text style={descripcion ? estilos.descripcion : estilos.textoPendiente}>
-            {descripcion ?? TEXTOS_PENDIENTES.descripcion}
+            {descripcion ?? t.pendientes.descripcion}
           </Text>
           {capacidad && <Dato icono="capacidad" texto={capacidad} pendiente="" />}
           {servicios.length > 0 && (
             <Dato icono="servicios" texto={servicios.join(' · ')} pendiente="" />
           )}
         </View>
-        <TarjetaContacto contacto={lugar.contacto} />
+        {comercial && <TarjetaContacto contacto={lugar.contacto} />}
       </View>
     </ScrollView>
   );

@@ -6,6 +6,8 @@
 //       npm run datos -- ruta/a/otro.xlsx     (usa otro Excel con la misma estructura)
 //
 // Lee la hoja "Datos" y escribe src/constantes/lugares.json, que es lo que usa la app.
+// Inglés: si la hoja trae las columnas nombre_en, descripcion_en, subcategoria_en u horario_en,
+// la app las usa cuando está en inglés. Son opcionales.
 // Ubicación de cada lugar en el mapa:
 //   1. Si la fila trae latitud y longitud, se usan tal cual.
 //   2. Si no, se busca la dirección en OpenStreetMap (Nominatim).
@@ -218,6 +220,15 @@ async function principal() {
       .map((servicio) => servicio.trim())
       .filter(Boolean);
 
+    // Columnas opcionales con la versión en inglés. Si el Excel no las trae, la app
+    // muestra el texto en español y avisa que ese lugar solo tiene información en español.
+    const en = {
+      nombre: texto(fila.nombre_en),
+      descripcion: texto(fila.descripcion_en),
+      subcategoria: texto(fila.subcategoria_en),
+      horario: texto(fila.horario_en),
+    };
+
     lugares.push({
       id: id.toLowerCase(),
       nombre,
@@ -238,6 +249,7 @@ async function principal() {
       },
       coordenadas: ubicacion.coordenadas,
       ubicacionConfirmada: ubicacion.confirmada,
+      en: Object.values(en).some(Boolean) ? en : undefined,
     });
   }
 

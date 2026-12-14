@@ -14,6 +14,7 @@ import {
   Hotel,
   House,
   Info,
+  Languages,
   Landmark,
   LayoutGrid,
   List,
@@ -25,6 +26,7 @@ import {
   MessageCircle,
   Palette,
   PartyPopper,
+  Recycle,
   Phone,
   Sailboat,
   Search,
@@ -56,6 +58,7 @@ export const ICONOS = {
   sitioWeb: Globe,
   redesSociales: AtSign,
   informacion: Info,
+  idioma: Languages,
   aviso: CircleAlert,
   precio: Banknote,
   capacidad: Users,
@@ -73,6 +76,7 @@ export const ICONOS = {
   artesania: Palette,
   fiestasEventos: PartyPopper,
   transporte: Bus,
+  puntosVerdes: Recycle,
 };
 
 export type NombreIcono = keyof typeof ICONOS;

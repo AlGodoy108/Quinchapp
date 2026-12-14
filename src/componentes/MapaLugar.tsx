@@ -4,6 +4,7 @@ import MapView, { Marker } from 'react-native-maps';
 import { MapaSinUbicacion } from '@/componentes/MapaSinUbicacion';
 import { MAPA_FICHA } from '@/constantes/mapa';
 import { RADIOS } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 import type { Coordenadas } from '@/tipos/lugar';
 
 export type PropsMapaLugar = {
@@ -24,6 +25,8 @@ export function MapaLugar({
   nombre,
   alPresionar,
 }: PropsMapaLugar) {
+  const { t } = useIdioma();
+
   if (!coordenadas) {
     return <MapaSinUbicacion />;
   }
@@ -41,7 +44,7 @@ export function MapaLugar({
         pitchEnabled={false}
         toolbarEnabled={false}
         onPress={alPresionar}
-        accessibilityLabel={`Mapa con la ubicación de ${nombre}`}
+        accessibilityLabel={t.mapa.mapaDe(nombre)}
       >
         <Marker
           coordinate={coordenadas}

@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icono } from '@/componentes/Icono';
 import type { NombreIcono } from '@/constantes/iconos';
 import { BORDES, COLORES, ESPACIOS, FUENTES, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 
 // Ícono de pestaña con la "píldora" celeste cuando está activa, como en el Figma
 function iconoPestana(nombre: NombreIcono) {
@@ -20,6 +21,7 @@ function iconoPestana(nombre: NombreIcono) {
 
 export default function LayoutPestanas() {
   const margenes = useSafeAreaInsets();
+  const { t } = useIdioma();
 
   return (
     <Tabs
@@ -40,19 +42,23 @@ export default function LayoutPestanas() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: 'Inicio', headerShown: false, tabBarIcon: iconoPestana('inicio') }}
+        options={{
+          title: t.pestanas.inicio,
+          headerShown: false,
+          tabBarIcon: iconoPestana('inicio'),
+        }}
       />
       <Tabs.Screen
         name="mapa"
-        options={{ title: 'Mapa', headerShown: false, tabBarIcon: iconoPestana('mapa') }}
+        options={{ title: t.pestanas.mapa, headerShown: false, tabBarIcon: iconoPestana('mapa') }}
       />
       <Tabs.Screen
         name="categorias"
-        options={{ title: 'Categorías', tabBarIcon: iconoPestana('categorias') }}
+        options={{ title: t.pestanas.categorias, tabBarIcon: iconoPestana('categorias') }}
       />
       <Tabs.Screen
         name="lugares"
-        options={{ title: 'Lugares', tabBarIcon: iconoPestana('lugares') }}
+        options={{ title: t.pestanas.lugares, tabBarIcon: iconoPestana('lugares') }}
       />
     </Tabs>
   );

@@ -4,10 +4,13 @@ import type { PropsMapaLugar } from '@/componentes/MapaLugar';
 import { MapaSinUbicacion } from '@/componentes/MapaSinUbicacion';
 import { MAPA_FICHA } from '@/constantes/mapa';
 import { RADIOS } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 
 // react-native-maps no funciona en web: aquí se usa el mapa de OpenStreetMap con su marcador,
 // solo para poder revisar la ficha en el navegador.
 export function MapaLugar({ coordenadas, aproximada, nombre }: PropsMapaLugar) {
+  const { t } = useIdioma();
+
   if (!coordenadas) {
     return <MapaSinUbicacion />;
   }
@@ -21,7 +24,7 @@ export function MapaLugar({ coordenadas, aproximada, nombre }: PropsMapaLugar) {
 
   return (
     <View style={estilos.marco}>
-      <iframe title={`Mapa con la ubicación de ${nombre}`} src={url} style={estiloIframe} />
+      <iframe title={t.mapa.mapaDe(nombre)} src={url} style={estiloIframe} />
     </View>
   );
 }

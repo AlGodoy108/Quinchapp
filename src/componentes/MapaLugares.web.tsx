@@ -5,15 +5,18 @@ import { EstadoVacio } from '@/componentes/EstadoVacio';
 import { FilaLugar } from '@/componentes/FilaLugar';
 import { COLORES, ESPACIOS, TIPOGRAFIA } from '@/constantes/tema';
 import { useIdioma } from '@/hooks/useIdioma';
-import type { Lugar } from '@/tipos/lugar';
+import type { Lugar, RegionMapa } from '@/tipos/lugar';
 
 type Props = {
   lugares: Lugar[];
   alAbrirLugar: (lugar: Lugar) => void;
+  // En web no hay mapa que mover: el enfoque se ignora
+  enfoque?: RegionMapa;
+  textoVacio?: string;
 };
 
 // react-native-maps no funciona en web: aquí solo se muestra la lista como reemplazo
-export function MapaLugares({ lugares, alAbrirLugar }: Props) {
+export function MapaLugares({ lugares, alAbrirLugar, textoVacio }: Props) {
   const margenes = useSafeAreaInsets();
   const { t } = useIdioma();
 
@@ -24,7 +27,10 @@ export function MapaLugares({ lugares, alAbrirLugar }: Props) {
     >
       <Text style={estilos.aviso}>{t.mapa.soloCelular}</Text>
       {lugares.length === 0 ? (
-        <EstadoVacio titulo={t.mapa.webVacioTitulo} descripcion={t.mapa.vacioSinLugares} />
+        <EstadoVacio
+          titulo={t.mapa.webVacioTitulo}
+          descripcion={textoVacio ?? t.mapa.vacioSinLugares}
+        />
       ) : (
         lugares.map((lugar) => (
           <FilaLugar key={lugar.id} lugar={lugar} alPresionar={() => alAbrirLugar(lugar)} />

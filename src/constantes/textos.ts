@@ -81,6 +81,19 @@ const es = {
     webVacioTitulo: 'No hay lugares para mostrar',
     mapaDe: (nombre: string) => `Mapa con la ubicación de ${nombre}`,
   },
+  // Búsqueda de islas y avisos del mapa al elegir una isla (los nombres de islas no se traducen)
+  islas: {
+    verEnMapa: (isla: string) => `Ver ${isla} en el mapa`,
+    detalleFila: (cantidad: number) =>
+      cantidad === 0
+        ? 'Aún sin lugares · ver en el mapa'
+        : `${cantidad} ${cantidad === 1 ? 'lugar' : 'lugares'} · ver en el mapa`,
+    lugaresEn: (cantidad: number, isla: string) =>
+      `${cantidad} ${cantidad === 1 ? 'lugar' : 'lugares'} en ${isla}`,
+    sinLugares: (isla: string) => `Aún no hay lugares registrados en ${isla}.`,
+    sinLugaresCategoria: (isla: string) => `No hay lugares de esta categoría en ${isla}.`,
+    verTodaLaComuna: 'Ver toda la comuna',
+  },
   ficha: {
     noEncontradoTitulo: 'Lugar no encontrado',
     noEncontradoMensaje: 'No encontramos este lugar',
@@ -212,6 +225,17 @@ const en: Textos = {
     soloCelular: 'The map is only shown on a phone with Expo Go.',
     webVacioTitulo: 'No places to show',
     mapaDe: (nombre) => `Map showing the location of ${nombre}`,
+  },
+  islas: {
+    verEnMapa: (isla) => `See ${isla} on the map`,
+    detalleFila: (cantidad) =>
+      cantidad === 0
+        ? 'No places yet · see on the map'
+        : `${cantidad} ${cantidad === 1 ? 'place' : 'places'} · see on the map`,
+    lugaresEn: (cantidad, isla) => `${cantidad} ${cantidad === 1 ? 'place' : 'places'} on ${isla}`,
+    sinLugares: (isla) => `There are no places registered on ${isla} yet.`,
+    sinLugaresCategoria: (isla) => `There are no places in this category on ${isla}.`,
+    verTodaLaComuna: 'See the whole commune',
   },
   ficha: {
     noEncontradoTitulo: 'Place not found',

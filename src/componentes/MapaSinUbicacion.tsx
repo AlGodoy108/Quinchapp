@@ -3,14 +3,16 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Icono } from '@/componentes/Icono';
 import { MAPA_FICHA } from '@/constantes/mapa';
 import { COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
-import { TEXTOS_PENDIENTES } from '@/utilidades/datosLugar';
+import { useIdioma } from '@/hooks/useIdioma';
 
 // Se muestra en lugar del mapa cuando el lugar no tiene coordenadas
 export function MapaSinUbicacion() {
+  const { t } = useIdioma();
+
   return (
     <View style={estilos.caja}>
       <Icono nombre="sinUbicacion" tamano={ICONO.normal + 6} color={COLORES.textoSecundario} />
-      <Text style={estilos.texto}>{TEXTOS_PENDIENTES.sinUbicacion}</Text>
+      <Text style={estilos.texto}>{t.pendientes.sinUbicacion}</Text>
     </View>
   );
 }

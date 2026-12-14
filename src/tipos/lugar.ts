@@ -19,7 +19,7 @@ export type IdCategoria =
 
 export type Categoria = {
   id: IdCategoria;
-  nombre: string;
+  // El nombre visible está en src/constantes/textos.ts (categorias), en cada idioma
   icono: NombreIcono;
   colorMapa: string;
   // false en categorías que no son negocios (ej. puntos verdes): la ficha no muestra
@@ -67,4 +67,11 @@ export type Lugar = {
   coordenadas?: Coordenadas;
   // false cuando las coordenadas son aproximadas o vienen de una fuente "Por verificar"
   ubicacionConfirmada?: boolean;
+  // Versión en inglés de los textos del lugar. Lo que falte se muestra en español.
+  en?: {
+    nombre?: string;
+    descripcion?: string;
+    subcategoria?: string;
+    horario?: string;
+  };
 };

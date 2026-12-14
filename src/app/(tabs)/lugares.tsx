@@ -6,6 +6,7 @@ import { FilaLugar } from '@/componentes/FilaLugar';
 import { Icono } from '@/componentes/Icono';
 import { obtenerCategoria } from '@/constantes/categorias';
 import { COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 import { obtenerLugares } from '@/servicios/lugares';
 
 export default function PantallaLugares() {
@@ -13,8 +14,9 @@ export default function PantallaLugares() {
     categoria?: string;
     busqueda?: string;
   }>();
-  const nombreCategoria = obtenerCategoria(categoria)?.nombre;
-  const filtroActivo = nombreCategoria ?? (busqueda ? `“${busqueda}”` : null);
+  const { t, nombreCategoria } = useIdioma();
+  const categoriaActiva = obtenerCategoria(categoria) ? nombreCategoria(categoria) : null;
+  const filtroActivo = categoriaActiva ?? (busqueda ? `“${busqueda}”` : null);
 
   return (
     <FlatList
@@ -28,7 +30,7 @@ export default function PantallaLugares() {
             style={estilos.filtro}
             onPress={() => router.setParams({ categoria: '', busqueda: '' })}
             accessibilityRole="button"
-            accessibilityLabel={`Quitar filtro ${filtroActivo}`}
+            accessibilityLabel={t.lugares.quitarFiltro(filtroActivo)}
           >
             <Text style={estilos.textoFiltro}>{filtroActivo}</Text>
             <Icono nombre="cerrar" tamano={ICONO.pequeno - 2} color={COLORES.sobrePrimario} />
@@ -38,16 +40,13 @@ export default function PantallaLugares() {
       ListEmptyComponent={
         filtroActivo ? (
           <EstadoVacio
-            titulo="No encontramos lugares"
-            descripcion={`No hay resultados para ${filtroActivo}. Prueba con otra palabra o categoría.`}
-            textoBoton="Ver todos los lugares"
+            titulo={t.lugares.sinResultadosTitulo}
+            descripcion={t.lugares.sinResultadosDescripcion(filtroActivo)}
+            textoBoton={t.general.verTodosLosLugares}
             alPresionarBoton={() => router.setParams({ categoria: '', busqueda: '' })}
           />
         ) : (
-          <EstadoVacio
-            titulo="Aún no hay lugares"
-            descripcion="Estamos reuniendo la información de Quinchao. Vuelve pronto."
-          />
+          <EstadoVacio titulo={t.lugares.vacioTitulo} descripcion={t.lugares.vacioDescripcion} />
         )
       }
       renderItem={({ item: lugar }) => (

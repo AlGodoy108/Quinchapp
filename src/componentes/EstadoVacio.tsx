@@ -3,6 +3,7 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { Boton } from '@/componentes/Boton';
 import { IMAGEN_SIN_DATOS, PROPORCION_IMAGEN_SIN_DATOS } from '@/constantes/imagenes';
 import { COLORES, ESPACIOS, TIPOGRAFIA } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 
 type Props = {
   titulo: string;
@@ -21,6 +22,7 @@ export function EstadoVacio({
   alPresionarBoton,
   compacto = false,
 }: Props) {
+  const { t } = useIdioma();
   const altoImagen = compacto ? 110 : 180;
 
   return (
@@ -29,7 +31,7 @@ export function EstadoVacio({
         source={IMAGEN_SIN_DATOS}
         style={{ height: altoImagen, width: altoImagen * PROPORCION_IMAGEN_SIN_DATOS }}
         resizeMode="contain"
-        accessibilityLabel="Pudú triste sentado"
+        accessibilityLabel={t.general.imagenPudu}
       />
       <View style={estilos.textos}>
         <Text style={compacto ? estilos.tituloCompacto : estilos.titulo}>{titulo}</Text>

@@ -1,3 +1,4 @@
+import type { Textos } from '@/constantes/textos';
 import type { Contacto, Coordenadas, Lugar } from '@/tipos/lugar';
 import { normalizarTexto } from '@/utilidades/normalizarTexto';
 
@@ -76,6 +77,7 @@ export type EnlaceContacto = {
 };
 
 // Cada red social se reconoce por el dominio de su enlace
+// (los nombres de marca no se traducen)
 const REDES_SOCIALES: { tipo: TipoContacto; texto: string; dominio: RegExp }[] = [
   { tipo: 'instagram', texto: 'Instagram', dominio: /(^|\.)(instagram\.com|instagr\.am)/ },
   { tipo: 'facebook', texto: 'Facebook', dominio: /(^|\.)(facebook\.com|fb\.com|fb\.me)/ },
@@ -94,7 +96,10 @@ function dominio(enlace: string) {
 }
 
 // La celda de redes puede traer varios enlaces separados por coma, espacio o salto de línea
-function enlacesRedesSociales(redesSociales: string | undefined): EnlaceContacto[] {
+function enlacesRedesSociales(
+  redesSociales: string | undefined,
+  textos: Textos['contacto'],
+): EnlaceContacto[] {
   if (!redesSociales) {
     return [];
   }
@@ -106,7 +111,7 @@ function enlacesRedesSociales(redesSociales: string | undefined): EnlaceContacto
       const red = REDES_SOCIALES.find(({ dominio: patron }) => patron.test(dominio(enlace)));
       return {
         tipo: red?.tipo ?? 'redSocial',
-        texto: red?.texto ?? 'Red social',
+        texto: red?.texto ?? textos.redSocial,
         detalle: parte,
         enlace,
       };
@@ -114,8 +119,11 @@ function enlacesRedesSociales(redesSociales: string | undefined): EnlaceContacto
 }
 
 // Botones de contacto de la ficha, en orden: llamar, WhatsApp, redes, correo y sitio web.
-// Solo aparecen los que tienen dato.
-export function enlacesContacto(contacto: Contacto | undefined): EnlaceContacto[] {
+// Solo aparecen los que tienen dato. textos = t.contacto, para el idioma actual.
+export function enlacesContacto(
+  contacto: Contacto | undefined,
+  textos: Textos['contacto'],
+): EnlaceContacto[] {
   const telefono = textoONada(contacto?.telefono);
   const whatsapp = textoONada(contacto?.whatsapp) ?? telefono;
   const email = textoONada(contacto?.email);
@@ -125,7 +133,7 @@ export function enlacesContacto(contacto: Contacto | undefined): EnlaceContacto[
   if (telefono) {
     enlaces.push({
       tipo: 'telefono',
-      texto: 'Llamar',
+      texto: textos.llamar,
       detalle: telefono,
       enlace: `tel:${soloDigitos(telefono)}`,
     });
@@ -133,44 +141,27 @@ export function enlacesContacto(contacto: Contacto | undefined): EnlaceContacto[
   if (whatsapp) {
     enlaces.push({
       tipo: 'whatsapp',
-      texto: 'WhatsApp',
+      texto: textos.whatsapp,
       detalle: whatsapp,
       enlace: `https://wa.me/${soloDigitos(whatsapp).replace('+', '')}`,
     });
   }
-  enlaces.push(...enlacesRedesSociales(textoONada(contacto?.redesSociales)));
+  enlaces.push(...enlacesRedesSociales(textoONada(contacto?.redesSociales), textos));
   if (email) {
-    enlaces.push({ tipo: 'correo', texto: 'Correo', detalle: email, enlace: `mailto:${email}` });
+    enlaces.push({
+      tipo: 'correo',
+      texto: textos.correo,
+      detalle: email,
+      enlace: `mailto:${email}`,
+    });
   }
   if (sitioWeb) {
     enlaces.push({
       tipo: 'sitioWeb',
-      texto: 'Sitio web',
+      texto: textos.sitioWeb,
       detalle: sitioWeb,
       enlace: comoEnlace(sitioWeb) as string,
     });
   }
   return enlaces;
 }
-
-// Segunda línea de las filas y del globo del mapa: qué recibe un punto verde, o el horario
-export function lineaSecundaria(lugar: Lugar) {
-  const materiales = (lugar.materiales ?? []).filter((material) => textoONada(material));
-  if (materiales.length > 0) {
-    return `Recibe: ${materiales.join(', ')}`;
-  }
-  return textoONada(lugar.horario) ?? TEXTOS_PENDIENTES.horario;
-}
-
-// Mensajes que se muestran en lugar del dato faltante (iguales al Figma)
-export const TEXTOS_PENDIENTES = {
-  descripcion: 'Aún no tenemos una descripción de este lugar.',
-  horario: 'Horario por confirmar',
-  contacto: 'Contacto pendiente de confirmar',
-  direccion: 'Dirección por confirmar',
-  ubicacion: 'Ubicación sin confirmar',
-  sinUbicacion: 'Este lugar todavía no tiene ubicación en el mapa',
-  foto: 'Foto no disponible',
-  estrellas: 'Sin calificación',
-  precio: 'Precio por confirmar',
-};

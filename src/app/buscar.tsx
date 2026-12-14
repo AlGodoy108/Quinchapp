@@ -9,6 +9,7 @@ import { FilaLugar } from '@/componentes/FilaLugar';
 import { FiltroCategorias } from '@/componentes/FiltroCategorias';
 import { Icono } from '@/componentes/Icono';
 import { COLORES, ESPACIOS, TIPOGRAFIA } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 import { obtenerLugares } from '@/servicios/lugares';
 import type { IdCategoria } from '@/tipos/lugar';
 
@@ -16,6 +17,7 @@ import type { IdCategoria } from '@/tipos/lugar';
 // las categorías quedan debajo y los resultados se filtran mientras se escribe.
 export default function PantallaBuscar() {
   const margenes = useSafeAreaInsets();
+  const { t } = useIdioma();
   const [busqueda, setBusqueda] = useState('');
   const [categoria, setCategoria] = useState<IdCategoria | null>(null);
 
@@ -34,7 +36,7 @@ export default function PantallaBuscar() {
           onPress={() => router.back()}
           hitSlop={ESPACIOS.s}
           accessibilityRole="button"
-          accessibilityLabel="Volver"
+          accessibilityLabel={t.general.volver}
         >
           <Icono nombre="volver" color={COLORES.primario} />
         </Pressable>
@@ -58,17 +60,15 @@ export default function PantallaBuscar() {
         ListHeaderComponent={
           resultados.length > 0 ? (
             <Text style={estilos.conteo}>
-              {hayFiltro
-                ? `${resultados.length} ${resultados.length === 1 ? 'resultado' : 'resultados'}`
-                : 'Todos los lugares'}
+              {hayFiltro ? t.busqueda.resultados(resultados.length) : t.busqueda.todos}
             </Text>
           ) : undefined
         }
         ListEmptyComponent={
           <EstadoVacio
-            titulo="No encontramos lugares"
-            descripcion="Prueba con otra palabra o elige otra categoría."
-            textoBoton="Quitar filtros"
+            titulo={t.busqueda.sinResultadosTitulo}
+            descripcion={t.busqueda.sinResultadosDescripcion}
+            textoBoton={t.busqueda.quitarFiltros}
             alPresionarBoton={limpiarFiltros}
           />
         }

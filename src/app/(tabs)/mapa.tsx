@@ -8,12 +8,14 @@ import { FiltroCategorias } from '@/componentes/FiltroCategorias';
 import { Icono } from '@/componentes/Icono';
 import { MapaLugares } from '@/componentes/MapaLugares';
 import { BORDES, COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 import { obtenerLugares } from '@/servicios/lugares';
 import type { IdCategoria } from '@/tipos/lugar';
 import { tieneUbicacion } from '@/utilidades/datosLugar';
 
 export default function PantallaMapa() {
   const margenes = useSafeAreaInsets();
+  const { t } = useIdioma();
   const [categoria, setCategoria] = useState<IdCategoria | null>(null);
 
   const lugares = obtenerLugares({ categoriaId: categoria ?? undefined });
@@ -37,13 +39,9 @@ export default function PantallaMapa() {
           <View style={estilos.tarjetaVacia}>
             <EstadoVacio
               compacto
-              titulo="No hay lugares para mostrar aquí"
-              descripcion={
-                lugares.length === 0
-                  ? 'Todavía no hay lugares registrados en esta categoría.'
-                  : 'Los lugares de esta categoría aún no tienen ubicación confirmada.'
-              }
-              textoBoton={lugares.length > 0 ? 'Verlos en la lista' : undefined}
+              titulo={t.mapa.vacioTitulo}
+              descripcion={lugares.length === 0 ? t.mapa.vacioSinLugares : t.mapa.vacioSinUbicacion}
+              textoBoton={lugares.length > 0 ? t.mapa.verEnLista : undefined}
               alPresionarBoton={() =>
                 router.navigate({
                   pathname: '/lugares',
@@ -58,11 +56,7 @@ export default function PantallaMapa() {
       {esMapaReal && !mapaVacio && cantidadSinUbicacion > 0 && (
         <View style={estilos.aviso}>
           <Icono nombre="sinUbicacion" tamano={ICONO.pequeno} color={COLORES.textoSecundario} />
-          <Text style={estilos.textoAviso}>
-            {cantidadSinUbicacion === 1
-              ? '1 lugar aún no tiene ubicación y no aparece en el mapa.'
-              : `${cantidadSinUbicacion} lugares aún no tienen ubicación y no aparecen en el mapa.`}
-          </Text>
+          <Text style={estilos.textoAviso}>{t.mapa.sinUbicacion(cantidadSinUbicacion)}</Text>
         </View>
       )}
     </View>

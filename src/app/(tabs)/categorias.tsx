@@ -5,9 +5,12 @@ import { ContenedorIcono } from '@/componentes/ContenedorIcono';
 import { Icono } from '@/componentes/Icono';
 import { CATEGORIAS } from '@/constantes/categorias';
 import { BORDES, COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 import { obtenerLugares } from '@/servicios/lugares';
 
 export default function PantallaCategorias() {
+  const { t, nombreCategoria } = useIdioma();
+
   return (
     <FlatList
       style={estilos.pantalla}
@@ -30,10 +33,8 @@ export default function PantallaCategorias() {
           >
             <ContenedorIcono nombre={categoria.icono} tamano={44} />
             <View style={estilos.textos}>
-              <Text style={estilos.nombre}>{categoria.nombre}</Text>
-              <Text style={estilos.cantidad}>
-                {cantidad} {cantidad === 1 ? 'lugar' : 'lugares'}
-              </Text>
+              <Text style={estilos.nombre}>{nombreCategoria(categoria.id)}</Text>
+              <Text style={estilos.cantidad}>{t.general.cantidadLugares(cantidad)}</Text>
             </View>
             <Icono nombre="flecha" tamano={ICONO.pequeno + 2} color={COLORES.textoSecundario} />
           </Pressable>

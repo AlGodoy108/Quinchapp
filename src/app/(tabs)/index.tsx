@@ -7,14 +7,17 @@ import { CirculoCategoria } from '@/componentes/CirculoCategoria';
 import { EstadoVacio } from '@/componentes/EstadoVacio';
 import { EncabezadoSeccion } from '@/componentes/EncabezadoSeccion';
 import { Icono } from '@/componentes/Icono';
+import { SelectorIdioma } from '@/componentes/SelectorIdioma';
 import { TarjetaLugar } from '@/componentes/TarjetaLugar';
 import { CATEGORIAS } from '@/constantes/categorias';
 import { COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 import { obtenerLugaresDestacados } from '@/servicios/lugares';
 
 export default function PantallaInicio() {
   const margenes = useSafeAreaInsets();
   const destacados = obtenerLugaresDestacados();
+  const { t } = useIdioma();
 
   return (
     <ScrollView
@@ -22,17 +25,19 @@ export default function PantallaInicio() {
       contentContainerStyle={[estilos.contenido, { paddingTop: margenes.top + ESPACIOS.m }]}
       keyboardShouldPersistTaps="handled"
     >
-      <View style={[estilos.bloque, estilos.encabezado]}>
-        <Image
-          source={require('../../../assets/imagenes/logo-municipalidad-horizontal.png')}
-          style={estilos.logo}
-          resizeMode="contain"
-          accessibilityLabel="Logo de la Municipalidad de Quinchao"
-        />
-        <View style={estilos.textosEncabezado}>
-          <Text style={estilos.subtitulo}>Mi Comuna</Text>
-          <Text style={estilos.titulo}>Quinchao</Text>
+      <View style={estilos.bloque}>
+        {/* Fila superior: logo y selector de idioma, a la vista apenas se abre la app */}
+        <View style={estilos.filaSuperior}>
+          <Image
+            source={require('../../../assets/imagenes/logo-municipalidad-horizontal.png')}
+            style={estilos.logo}
+            resizeMode="contain"
+            accessibilityLabel={t.inicio.logo}
+          />
+          <SelectorIdioma />
         </View>
+        <Text style={estilos.subtitulo}>{t.inicio.saludo}</Text>
+        <Text style={estilos.titulo}>Quinchao</Text>
       </View>
 
       <View style={estilos.bloque}>
@@ -45,10 +50,10 @@ export default function PantallaInicio() {
           onPress={() => router.navigate('/mapa')}
           accessibilityRole="button"
         >
-          <Text style={estilos.etiquetaBanner}>Cerca de ti</Text>
-          <Text style={estilos.tituloBanner}>¿A dónde ir en Quinchao?</Text>
+          <Text style={estilos.etiquetaBanner}>{t.inicio.cercaDeTi}</Text>
+          <Text style={estilos.tituloBanner}>{t.inicio.adondeIr}</Text>
           <View style={estilos.botonBanner}>
-            <Text style={estilos.textoBotonBanner}>Ver el mapa</Text>
+            <Text style={estilos.textoBotonBanner}>{t.inicio.verMapa}</Text>
             <Icono
               nombre="flechaDerecha"
               tamano={ICONO.pequeno + 2}
@@ -59,8 +64,8 @@ export default function PantallaInicio() {
       </View>
 
       <EncabezadoSeccion
-        titulo="Categorías"
-        textoAccion="Ver todas"
+        titulo={t.inicio.categorias}
+        textoAccion={t.inicio.verTodas}
         alPresionarAccion={() => router.navigate('/categorias')}
       />
       <ScrollView
@@ -84,8 +89,8 @@ export default function PantallaInicio() {
       </ScrollView>
 
       <EncabezadoSeccion
-        titulo="Destacados"
-        textoAccion="Ver más"
+        titulo={t.inicio.destacados}
+        textoAccion={t.inicio.verMas}
         alPresionarAccion={() =>
           router.navigate({ pathname: '/lugares', params: { categoria: '', busqueda: '' } })
         }
@@ -94,8 +99,8 @@ export default function PantallaInicio() {
         <View style={estilos.bloque}>
           <EstadoVacio
             compacto
-            titulo="Pronto habrá lugares destacados"
-            descripcion="Mientras tanto, explora las categorías o el mapa."
+            titulo={t.inicio.sinDestacadosTitulo}
+            descripcion={t.inicio.sinDestacadosDescripcion}
           />
         </View>
       ) : (
@@ -129,30 +134,25 @@ const estilos = StyleSheet.create({
     paddingHorizontal: ESPACIOS.xxl,
     marginBottom: ESPACIOS.xl,
   },
-  encabezado: {
+  filaSuperior: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: ESPACIOS.m,
+    marginBottom: ESPACIOS.l,
   },
   logo: {
     // Proporción del logo horizontal (600 × 197)
     width: 158,
     height: 52,
   },
-  textosEncabezado: {
-    flexShrink: 1,
-    alignItems: 'flex-end',
-  },
   subtitulo: {
     ...TIPOGRAFIA.cuerpo,
     color: COLORES.textoSecundario,
-    textAlign: 'right',
   },
   titulo: {
     ...TIPOGRAFIA.titulo1,
     color: COLORES.primario,
-    textAlign: 'right',
   },
   banner: {
     gap: ESPACIOS.s,

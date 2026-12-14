@@ -4,7 +4,8 @@ import MapView, { Marker } from 'react-native-maps';
 import { obtenerCategoria } from '@/constantes/categorias';
 import { REGION_QUINCHAO } from '@/constantes/mapa';
 import type { Lugar } from '@/tipos/lugar';
-import { TEXTOS_PENDIENTES, lineaSecundaria, tieneUbicacion } from '@/utilidades/datosLugar';
+import { useIdioma } from '@/hooks/useIdioma';
+import { tieneUbicacion } from '@/utilidades/datosLugar';
 
 type Props = {
   lugares: Lugar[];
@@ -12,6 +13,8 @@ type Props = {
 };
 
 export function MapaLugares({ lugares, alAbrirLugar }: Props) {
+  const { t, lineaSecundaria, nombreLugar } = useIdioma();
+
   return (
     <MapView style={StyleSheet.absoluteFill} initialRegion={REGION_QUINCHAO}>
       {lugares.filter(tieneUbicacion).map((lugar) => {
@@ -22,8 +25,8 @@ export function MapaLugares({ lugares, alAbrirLugar }: Props) {
           <Marker
             key={lugar.id}
             coordinate={lugar.coordenadas}
-            title={lugar.nombre}
-            description={sinConfirmar ? `${TEXTOS_PENDIENTES.ubicacion} · ${horario}` : horario}
+            title={nombreLugar(lugar)}
+            description={sinConfirmar ? `${t.pendientes.ubicacion} · ${horario}` : horario}
             pinColor={obtenerCategoria(lugar.categoriaId)?.colorMapa}
             // Los puntos con ubicación aproximada se ven más claros
             opacity={sinConfirmar ? 0.55 : 1}

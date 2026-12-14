@@ -2,6 +2,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { CATEGORIAS } from '@/constantes/categorias';
 import { BORDES, COLORES, ESPACIOS, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
+import { useIdioma } from '@/hooks/useIdioma';
 import type { IdCategoria } from '@/tipos/lugar';
 
 type Props = {
@@ -10,6 +11,8 @@ type Props = {
 };
 
 export function FiltroCategorias({ seleccionada, alSeleccionar }: Props) {
+  const { t, nombreCategoria } = useIdioma();
+
   return (
     <ScrollView
       horizontal
@@ -17,7 +20,7 @@ export function FiltroCategorias({ seleccionada, alSeleccionar }: Props) {
       contentContainerStyle={estilos.contenido}
     >
       <Opcion
-        nombre="Todas"
+        nombre={t.filtros.todas}
         color={COLORES.primario}
         activa={seleccionada === null}
         alPresionar={() => alSeleccionar(null)}
@@ -25,7 +28,7 @@ export function FiltroCategorias({ seleccionada, alSeleccionar }: Props) {
       {CATEGORIAS.map((categoria) => (
         <Opcion
           key={categoria.id}
-          nombre={categoria.nombre}
+          nombre={nombreCategoria(categoria.id)}
           color={categoria.colorMapa}
           activa={seleccionada === categoria.id}
           alPresionar={() => alSeleccionar(categoria.id)}

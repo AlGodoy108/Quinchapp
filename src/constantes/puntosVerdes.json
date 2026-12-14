@@ -5,6 +5,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 1: VBV",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47602406060232,
@@ -18,6 +22,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 2: VBV",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47586428171888,
@@ -31,6 +39,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 3: Predio municipal",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47235549438761,
@@ -44,6 +56,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 4: LRF",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47197081842707,
@@ -57,6 +73,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 5: Mini mercado TAMY",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47259203400853,
@@ -70,6 +90,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 6: C.E.A.C",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.4715333540243,
@@ -83,6 +107,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Vidrio", "Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 7: L.B.I",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.4715333540243,
@@ -96,6 +124,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 8: Municipal",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47047033444055,
@@ -109,6 +141,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 9: Municipalidad",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47097338988036,
@@ -122,6 +158,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 10: Gimnasio fiscal",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47257262305635,
@@ -135,6 +175,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 11: Biblioteca",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47138696932142,
@@ -148,6 +192,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 12: L.B.I.M",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47019023342935,
@@ -161,6 +209,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 13: Minimercado el rinconcito",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.46937827750848,
@@ -174,6 +226,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 14: Minimercado",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47114511442044,
@@ -187,6 +243,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 15: JJVV Esfuerzo unido",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47151433011673,
@@ -200,6 +260,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 16: Familia Aguila Levicoy",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.46840848691163,
@@ -213,6 +277,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 17: Glorieta",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.46877030988346,
@@ -226,6 +294,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 18: J.Mercado",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47675811521712,
@@ -239,6 +311,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 20: P. Nazareno",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47472005626975,
@@ -252,6 +328,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 20: Andrea Levicoy",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47386132573948,
@@ -265,6 +345,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 21: Barrio Alto",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47318671040322,
@@ -278,6 +362,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 22: DESAM",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47341623601878,
@@ -291,6 +379,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 23: PRODESAL",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.47306309246951,
@@ -304,6 +396,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas"],
+    "en": {
+      "nombre": "Recycling point No. 24: Escuela",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.43304459370386,
@@ -317,6 +413,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 25: Vecinal",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.43312855215416,
@@ -330,6 +430,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas"],
+    "en": {
+      "nombre": "Recycling point No. 26: Posta",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.43267408061066,
@@ -343,6 +447,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas"],
+    "en": {
+      "nombre": "Recycling point No. 27: Mauten",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.4334579320778,
@@ -356,6 +464,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 28: Comunitario",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.38653990185841,
@@ -369,6 +481,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 29: Escuela Los Pinos",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.38811564921988,
@@ -382,6 +498,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 30: Punta Tane",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.40650393438203,
@@ -395,6 +515,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 31: Cescof",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.41619819162252,
@@ -415,6 +539,10 @@
       "Cartón",
       "Residuos orgánicos"
     ],
+    "en": {
+      "nombre": "Recycling point No. 32: Escuela San Francisco",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.42035610515078,
@@ -428,6 +556,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 33: Comunitario",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.42088625092509,
@@ -441,6 +573,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 34: Comunitario",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.41627763034336,
@@ -454,6 +590,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 35: Comunitario",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.45714612030203,
@@ -467,6 +607,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 36: Posta",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.45812320028529,
@@ -480,6 +624,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 37: Escuela",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.45771052728855,
@@ -493,6 +641,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 38: Comunitario",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.51075003344328,
@@ -506,6 +658,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 39: Posta",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.50982835399567,
@@ -519,6 +675,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 40: Delegación municipal",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.51066549120326,
@@ -532,6 +692,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 41: Escuela",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.51202837179366,
@@ -552,6 +716,10 @@
       "Cartón",
       "Residuos orgánicos"
     ],
+    "en": {
+      "nombre": "Recycling point No. 42: Escuela",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.60066443574595,
@@ -565,6 +733,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 43: Posta",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.60092775939373,
@@ -578,6 +750,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 44: Comunitario",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.60066299187004,
@@ -591,6 +767,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 45: Apao",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.60871216083516,
@@ -604,6 +784,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 46: Escuela",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.60229927080605,
@@ -617,6 +801,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "en": {
+      "nombre": "Recycling point No. 47: Escuela",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.59671564995541,
@@ -630,6 +818,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 48: Comunitario",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.59112341042114,
@@ -643,6 +835,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 49: Comunitario",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.626355257841,
@@ -656,6 +852,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 50: Chequian",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.57780277581839,
@@ -669,6 +869,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 51: Escuela Eliana Triviño",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.56949328876112,
@@ -682,6 +886,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "en": {
+      "nombre": "Recycling point No. 52: Escuela",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.53912339990514,
@@ -695,6 +903,10 @@
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
     "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "en": {
+      "nombre": "Recycling point No. 53: El Tránsito",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.42708438950142,
@@ -707,6 +919,10 @@
     "nombre": "Punto verde Mirador",
     "categoriaId": "puntos-verdes",
     "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "en": {
+      "nombre": "Recycling point Mirador",
+      "descripcion": "Recycling point in the Quinchao commune where you can drop off recyclable waste."
+    },
     "destacado": false,
     "coordenadas": {
       "latitude": -42.46629212016157,

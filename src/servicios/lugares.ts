@@ -1,6 +1,6 @@
-import { obtenerCategoria } from '@/constantes/categorias';
 import datosLugares from '@/constantes/lugares.json';
 import datosPuntosVerdes from '@/constantes/puntosVerdes.json';
+import { TEXTOS } from '@/constantes/textos';
 import type { Lugar } from '@/tipos/lugar';
 import { normalizarTexto } from '@/utilidades/normalizarTexto';
 
@@ -14,6 +14,24 @@ type FiltroLugares = {
   busqueda?: string;
 };
 
+// Textos en que se busca: nombre, categoría, subcategoría, dirección y materiales,
+// en español y en inglés, para que funcione con la app en cualquier idioma
+function textosBuscables(lugar: Lugar) {
+  const { es, en } = TEXTOS;
+  const materiales = lugar.materiales ?? [];
+  return [
+    lugar.nombre,
+    lugar.en?.nombre ?? '',
+    es.categorias[lugar.categoriaId] ?? '',
+    en.categorias[lugar.categoriaId] ?? '',
+    lugar.subcategoria ?? '',
+    lugar.en?.subcategoria ?? '',
+    lugar.direccion ?? '',
+    ...materiales,
+    ...materiales.map((material) => en.materiales[material] ?? ''),
+  ];
+}
+
 // Cuando exista una API o base de datos, solo hay que cambiar este archivo
 export function obtenerLugares({ categoriaId, busqueda }: FiltroLugares = {}) {
   const texto = normalizarTexto(busqueda ?? '');
@@ -22,14 +40,7 @@ export function obtenerLugares({ categoriaId, busqueda }: FiltroLugares = {}) {
     if (categoriaId && lugar.categoriaId !== categoriaId) {
       return false;
     }
-    const nombreCategoria = obtenerCategoria(lugar.categoriaId)?.nombre ?? '';
-    return [
-      lugar.nombre,
-      nombreCategoria,
-      lugar.subcategoria ?? '',
-      lugar.direccion ?? '',
-      ...(lugar.materiales ?? []),
-    ].some((campo) => normalizarTexto(campo).includes(texto));
+    return textosBuscables(lugar).some((campo) => normalizarTexto(campo).includes(texto));
   });
 }
 

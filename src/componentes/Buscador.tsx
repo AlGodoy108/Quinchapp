@@ -2,8 +2,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Icono } from '@/componentes/Icono';
 import { BORDES, COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
-
-const TEXTO_GUIA = 'Buscar categoría o lugar';
+import { useIdioma } from '@/hooks/useIdioma';
 
 type Props =
   | {
@@ -22,16 +21,18 @@ type Props =
     };
 
 export function Buscador(props: Props) {
+  const { t } = useIdioma();
+
   if (props.alPresionar) {
     return (
       <Pressable
         style={estilos.contenedor}
         onPress={props.alPresionar}
         accessibilityRole="search"
-        accessibilityLabel="Buscar por categoría o nombre"
+        accessibilityLabel={t.buscador.etiqueta}
       >
         <Icono nombre="buscar" tamano={ICONO.normal - 2} color={COLORES.textoSecundario} />
-        <Text style={[estilos.campo, estilos.guia]}>{TEXTO_GUIA}</Text>
+        <Text style={[estilos.campo, estilos.guia]}>{t.buscador.guia}</Text>
       </Pressable>
     );
   }
@@ -46,18 +47,18 @@ export function Buscador(props: Props) {
         value={valor}
         onChangeText={alCambiar}
         autoFocus={autoFoco}
-        placeholder={TEXTO_GUIA}
+        placeholder={t.buscador.guia}
         placeholderTextColor={COLORES.textoSecundario}
         returnKeyType="search"
         autoCorrect={false}
-        accessibilityLabel="Buscar por categoría o nombre"
+        accessibilityLabel={t.buscador.etiqueta}
       />
       {valor.length > 0 && (
         <Pressable
           onPress={() => alCambiar('')}
           hitSlop={ESPACIOS.s}
           accessibilityRole="button"
-          accessibilityLabel="Borrar búsqueda"
+          accessibilityLabel={t.buscador.borrar}
         >
           <Icono nombre="cerrar" tamano={ICONO.pequeno + 2} color={COLORES.textoSecundario} />
         </Pressable>

@@ -4,7 +4,8 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { Icono } from '@/componentes/Icono';
 import { IMAGEN_SIN_DATOS } from '@/constantes/imagenes';
 import { BORDES, COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
-import { TEXTOS_PENDIENTES, textoONada } from '@/utilidades/datosLugar';
+import { useIdioma } from '@/hooks/useIdioma';
+import { textoONada } from '@/utilidades/datosLugar';
 
 type Props = {
   foto?: string;
@@ -15,6 +16,7 @@ type Props = {
 // Foto de portada del lugar. Si no hay foto o no se puede descargar, muestra al pudú.
 export function ImagenLugar({ foto, nombreLugar, alto = 200 }: Props) {
   const [fallo, setFallo] = useState(false);
+  const { t } = useIdioma();
   const url = textoONada(foto);
 
   if (url && !fallo) {
@@ -24,7 +26,7 @@ export function ImagenLugar({ foto, nombreLugar, alto = 200 }: Props) {
         style={[estilos.marco, { height: alto }]}
         resizeMode="cover"
         onError={() => setFallo(true)}
-        accessibilityLabel={`Foto de ${nombreLugar}`}
+        accessibilityLabel={t.ficha.fotoDe(nombreLugar)}
       />
     );
   }
@@ -35,11 +37,11 @@ export function ImagenLugar({ foto, nombreLugar, alto = 200 }: Props) {
         source={IMAGEN_SIN_DATOS}
         style={estilos.pudu}
         resizeMode="contain"
-        accessibilityLabel={`${nombreLugar} todavía no tiene foto`}
+        accessibilityLabel={t.ficha.sinFotoDe(nombreLugar)}
       />
       <View style={estilos.etiqueta}>
         <Icono nombre="informacion" tamano={ICONO.pequeno - 2} color={COLORES.textoSecundario} />
-        <Text style={estilos.textoEtiqueta}>{TEXTOS_PENDIENTES.foto}</Text>
+        <Text style={estilos.textoEtiqueta}>{t.pendientes.foto}</Text>
       </View>
     </View>
   );

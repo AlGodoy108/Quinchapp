@@ -158,6 +158,15 @@ function principal() {
       categoriaId: 'puntos-verdes',
       descripcion: 'Punto verde de la comuna de Quinchao para dejar residuos reciclables.',
       materiales: materiales.length > 0 ? materiales : undefined,
+      // Versión en inglés. El detalle del nombre ("Predio municipal", "Escuela") se deja
+      // como viene porque son nombres de lugares de la comuna.
+      en: {
+        nombre: nombre
+          .replace(/^Punto verde N° /, 'Recycling point No. ')
+          .replace(/^Punto verde /, 'Recycling point '),
+        descripcion:
+          'Recycling point in the Quinchao commune where you can drop off recyclable waste.',
+      },
       destacado: false,
       coordenadas: marca.coordenadas,
       // Las coordenadas vienen del levantamiento de la Municipalidad

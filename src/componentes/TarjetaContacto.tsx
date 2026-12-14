@@ -4,21 +4,21 @@ import { Icono } from '@/componentes/Icono';
 import { LogoContacto } from '@/componentes/LogoContacto';
 import { BORDES, COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
 import type { Contacto } from '@/tipos/lugar';
-import { type EnlaceContacto, TEXTOS_PENDIENTES, enlacesContacto } from '@/utilidades/datosLugar';
+import { useIdioma } from '@/hooks/useIdioma';
+import { type EnlaceContacto, enlacesContacto } from '@/utilidades/datosLugar';
 
 // "Contacto comercial": un botón por cada forma de contacto (teléfono, WhatsApp,
 // cada red social, correo y sitio web), con su logo. Solo aparecen los que tienen dato.
 export function TarjetaContacto({ contacto }: { contacto?: Contacto }) {
-  const enlaces = enlacesContacto(contacto);
+  const { t } = useIdioma();
+  const enlaces = enlacesContacto(contacto, t.contacto);
 
   return (
     <View style={estilos.tarjeta}>
       <View style={estilos.encabezado}>
         <View style={estilos.textos}>
-          <Text style={estilos.titulo}>Contacto comercial</Text>
-          {enlaces.length === 0 && (
-            <Text style={estilos.pendiente}>{TEXTOS_PENDIENTES.contacto}</Text>
-          )}
+          <Text style={estilos.titulo}>{t.contacto.titulo}</Text>
+          {enlaces.length === 0 && <Text style={estilos.pendiente}>{t.pendientes.contacto}</Text>}
         </View>
         {enlaces.length === 0 && (
           <Icono nombre="informacion" tamano={ICONO.normal} color={COLORES.textoSecundario} />

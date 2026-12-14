@@ -1,7 +1,7 @@
 import { PALETA } from '@/constantes/tema';
 import type { Categoria } from '@/tipos/lugar';
 
-// Las 12 categorías del Excel de oferta turística, en el mismo orden.
+// Las 12 categorías del Excel de oferta turística, en el mismo orden, y al final los puntos verdes.
 // Si el Excel trae una categoría nueva, agrégala aquí, en IdCategoria (src/tipos/lugar.ts)
 // y en CATEGORIAS_EXCEL (herramientas/generar-lugares.ts).
 // colorMapa solo se usa en los puntos y filtros del mapa, para distinguir cada categoría.
@@ -49,7 +49,19 @@ export const CATEGORIAS: Categoria[] = [
     colorMapa: PALETA.magenta[300],
   },
   { id: 'transporte', nombre: 'Transporte', icono: 'transporte', colorMapa: PALETA.neutro[700] },
+  // No viene del Excel: sale del KMZ de puntos verdes (npm run datos:puntos-verdes)
+  {
+    id: 'puntos-verdes',
+    nombre: 'Puntos verdes',
+    icono: 'puntosVerdes',
+    colorMapa: PALETA.verde[400],
+    comercial: false,
+  },
 ];
+
+export function esComercial(id: string | undefined) {
+  return obtenerCategoria(id)?.comercial !== false;
+}
 
 export function obtenerCategoria(id: string | undefined) {
   return CATEGORIAS.find((categoria) => categoria.id === id);

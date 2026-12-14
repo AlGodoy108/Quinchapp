@@ -4,7 +4,7 @@ import MapView, { Marker } from 'react-native-maps';
 import { obtenerCategoria } from '@/constantes/categorias';
 import { REGION_QUINCHAO } from '@/constantes/mapa';
 import type { Lugar } from '@/tipos/lugar';
-import { TEXTOS_PENDIENTES, textoONada, tieneUbicacion } from '@/utilidades/datosLugar';
+import { TEXTOS_PENDIENTES, lineaSecundaria, tieneUbicacion } from '@/utilidades/datosLugar';
 
 type Props = {
   lugares: Lugar[];
@@ -16,7 +16,7 @@ export function MapaLugares({ lugares, alAbrirLugar }: Props) {
     <MapView style={StyleSheet.absoluteFill} initialRegion={REGION_QUINCHAO}>
       {lugares.filter(tieneUbicacion).map((lugar) => {
         const sinConfirmar = lugar.ubicacionConfirmada === false;
-        const horario = textoONada(lugar.horario) ?? TEXTOS_PENDIENTES.horario;
+        const horario = lineaSecundaria(lugar);
 
         return (
           <Marker

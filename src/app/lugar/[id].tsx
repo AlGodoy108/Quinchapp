@@ -9,7 +9,7 @@ import { Icono } from '@/componentes/Icono';
 import { ImagenLugar } from '@/componentes/ImagenLugar';
 import { MapaLugar } from '@/componentes/MapaLugar';
 import { TarjetaContacto } from '@/componentes/TarjetaContacto';
-import { obtenerCategoria } from '@/constantes/categorias';
+import { esComercial, obtenerCategoria } from '@/constantes/categorias';
 import type { NombreIcono } from '@/constantes/iconos';
 import { BORDES, COLORES, ESPACIOS, ICONO, RADIOS, TIPOGRAFIA } from '@/constantes/tema';
 import { obtenerLugarPorId } from '@/servicios/lugares';
@@ -47,6 +47,9 @@ export default function PantallaDetalleLugar() {
   const precio = textoONada(lugar.precio);
   const capacidad = textoONada(lugar.capacidad);
   const servicios = (lugar.servicios ?? []).filter((servicio) => textoONada(servicio));
+  const materiales = (lugar.materiales ?? []).filter((material) => textoONada(material));
+  // Los puntos verdes no son negocios: sin precio, calificación ni contacto comercial
+  const comercial = esComercial(lugar.categoriaId);
   const conUbicacion = tieneUbicacion(lugar);
   const ubicacionSinConfirmar = conUbicacion && lugar.ubicacionConfirmada === false;
 
@@ -75,10 +78,13 @@ export default function PantallaDetalleLugar() {
           </Text>
         )}
         <Text style={estilos.nombre}>{lugar.nombre}</Text>
-        <Estrellas valor={lugar.estrellas} />
+        {comercial && <Estrellas valor={lugar.estrellas} />}
 
+        {materiales.length > 0 && (
+          <Dato icono="puntosVerdes" texto={`Recibe: ${materiales.join(', ')}`} pendiente="" />
+        )}
         <Dato icono="horario" texto={horario} pendiente={TEXTOS_PENDIENTES.horario} />
-        <Dato icono="precio" texto={precio} pendiente={TEXTOS_PENDIENTES.precio} />
+        {comercial && <Dato icono="precio" texto={precio} pendiente={TEXTOS_PENDIENTES.precio} />}
         <Dato
           icono={conUbicacion ? 'ubicacion' : 'sinUbicacion'}
           texto={direccion}
@@ -130,7 +136,7 @@ export default function PantallaDetalleLugar() {
             <Dato icono="servicios" texto={servicios.join(' · ')} pendiente="" />
           )}
         </View>
-        <TarjetaContacto contacto={lugar.contacto} />
+        {comercial && <TarjetaContacto contacto={lugar.contacto} />}
       </View>
     </ScrollView>
   );

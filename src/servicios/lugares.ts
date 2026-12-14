@@ -1,11 +1,13 @@
 import { obtenerCategoria } from '@/constantes/categorias';
 import datosLugares from '@/constantes/lugares.json';
+import datosPuntosVerdes from '@/constantes/puntosVerdes.json';
 import type { Lugar } from '@/tipos/lugar';
 import { normalizarTexto } from '@/utilidades/normalizarTexto';
 
 // lugares.json se genera desde el Excel con "npm run datos" (herramientas/generar-lugares.ts).
-// No lo edites a mano: cambia el Excel y vuelve a correr el comando.
-const LUGARES = datosLugares as Lugar[];
+// puntosVerdes.json se genera desde el KMZ con "npm run datos:puntos-verdes".
+// No los edites a mano: cambia el Excel o el KMZ y vuelve a correr el comando.
+const LUGARES = [...datosLugares, ...datosPuntosVerdes] as Lugar[];
 
 type FiltroLugares = {
   categoriaId?: string;
@@ -21,9 +23,13 @@ export function obtenerLugares({ categoriaId, busqueda }: FiltroLugares = {}) {
       return false;
     }
     const nombreCategoria = obtenerCategoria(lugar.categoriaId)?.nombre ?? '';
-    return [lugar.nombre, nombreCategoria, lugar.subcategoria ?? '', lugar.direccion ?? ''].some(
-      (campo) => normalizarTexto(campo).includes(texto),
-    );
+    return [
+      lugar.nombre,
+      nombreCategoria,
+      lugar.subcategoria ?? '',
+      lugar.direccion ?? '',
+      ...(lugar.materiales ?? []),
+    ].some((campo) => normalizarTexto(campo).includes(texto));
   });
 }
 

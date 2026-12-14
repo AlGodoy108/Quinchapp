@@ -1,6 +1,7 @@
 import type { NombreIcono } from '@/constantes/iconos';
 
-// Las mismas 12 categorías de la columna "categoria" del Excel de oferta turística
+// Las 12 categorías de la columna "categoria" del Excel de oferta turística,
+// más los puntos verdes, que vienen del KMZ de la Municipalidad
 export type IdCategoria =
   | 'camping'
   | 'cabanas'
@@ -13,13 +14,17 @@ export type IdCategoria =
   | 'excursiones'
   | 'artesania'
   | 'fiestas-eventos'
-  | 'transporte';
+  | 'transporte'
+  | 'puntos-verdes';
 
 export type Categoria = {
   id: IdCategoria;
   nombre: string;
   icono: NombreIcono;
   colorMapa: string;
+  // false en categorías que no son negocios (ej. puntos verdes): la ficha no muestra
+  // precio, calificación ni contacto comercial
+  comercial?: boolean;
 };
 
 export type Coordenadas = {
@@ -51,6 +56,8 @@ export type Lugar = {
   capacidad?: string;
   // Servicios del lugar (en el Excel van separados por ";")
   servicios?: string[];
+  // Solo puntos verdes: lo que se puede reciclar ahí (ej. "Vidrio", "Latas de aluminio")
+  materiales?: string[];
   estrellas?: number;
   destacado: boolean;
   // URL de la foto. Si falta o no carga, se muestra la imagen del pudú

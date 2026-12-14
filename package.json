@@ -29,6 +29,7 @@
     "eslint-config-expo": "~58.0.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.7",
+    "fflate": "^0.8.4",
     "prettier": "^3.9.10",
     "read-excel-file": "9.3.12",
     "typescript": "~6.0.3"
@@ -42,7 +43,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "datos": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON herramientas/generar-lugares.ts"
+    "datos": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON herramientas/generar-lugares.ts",
+    "datos:puntos-verdes": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON herramientas/generar-puntos-verdes.ts"
   },
   "private": true,
   "engines": {

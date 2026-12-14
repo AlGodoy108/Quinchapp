@@ -1,0 +1,717 @@
+[
+  {
+    "id": "pv-01",
+    "nombre": "Punto verde N° 1: VBV",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47602406060232,
+      "longitude": -73.4904525773141
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-02",
+    "nombre": "Punto verde N° 2: VBV",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47586428171888,
+      "longitude": -73.49182877027903
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-03",
+    "nombre": "Punto verde N° 3: Predio municipal",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47235549438761,
+      "longitude": -73.48694387339174
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-04",
+    "nombre": "Punto verde N° 4: LRF",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47197081842707,
+      "longitude": -73.48817343078497
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-05",
+    "nombre": "Punto verde N° 5: Mini mercado TAMY",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47259203400853,
+      "longitude": -73.49024328582763
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-06",
+    "nombre": "Punto verde N° 6: C.E.A.C",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.4715333540243,
+      "longitude": -73.48950428671127
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-07",
+    "nombre": "Punto verde N° 7: L.B.I",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Vidrio", "Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.4715333540243,
+      "longitude": -73.48950428671127
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-08",
+    "nombre": "Punto verde N° 8: Municipal",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47047033444055,
+      "longitude": -73.48745033726482
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-09",
+    "nombre": "Punto verde N° 9: Municipalidad",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47097338988036,
+      "longitude": -73.48841772700221
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-10",
+    "nombre": "Punto verde N° 10: Gimnasio fiscal",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47257262305635,
+      "longitude": -73.4882137007064
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-11",
+    "nombre": "Punto verde N° 11: Biblioteca",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47138696932142,
+      "longitude": -73.49205399581089
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-12",
+    "nombre": "Punto verde N° 12: L.B.I.M",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47019023342935,
+      "longitude": -73.49527070419532
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-13",
+    "nombre": "Punto verde N° 13: Minimercado el rinconcito",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.46937827750848,
+      "longitude": -73.49835147087632
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-14",
+    "nombre": "Punto verde N° 14: Minimercado",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47114511442044,
+      "longitude": -73.49487701914816
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-15",
+    "nombre": "Punto verde N° 15: JJVV Esfuerzo unido",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47151433011673,
+      "longitude": -73.49659711168103
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-16",
+    "nombre": "Punto verde N° 16: Familia Aguila Levicoy",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.46840848691163,
+      "longitude": -73.49560611829516
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-17",
+    "nombre": "Punto verde N° 17: Glorieta",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.46877030988346,
+      "longitude": -73.4937199840372
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-18",
+    "nombre": "Punto verde N° 18: J.Mercado",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47675811521712,
+      "longitude": -73.4794333065393
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-20",
+    "nombre": "Punto verde N° 20: P. Nazareno",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47472005626975,
+      "longitude": -73.49670632192934
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-20-b",
+    "nombre": "Punto verde N° 20: Andrea Levicoy",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47386132573948,
+      "longitude": -73.49670159612776
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-21",
+    "nombre": "Punto verde N° 21: Barrio Alto",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47318671040322,
+      "longitude": -73.49707276639137
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-22",
+    "nombre": "Punto verde N° 22: DESAM",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47341623601878,
+      "longitude": -73.48743573615698
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-23",
+    "nombre": "Punto verde N° 23: PRODESAL",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.47306309246951,
+      "longitude": -73.48740759256542
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-24",
+    "nombre": "Punto verde N° 24: Escuela",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.43304459370386,
+      "longitude": -73.45305846343959
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-25",
+    "nombre": "Punto verde N° 25: Vecinal",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.43312855215416,
+      "longitude": -73.45286317412368
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-26",
+    "nombre": "Punto verde N° 26: Posta",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.43267408061066,
+      "longitude": -73.45275085051686
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-27",
+    "nombre": "Punto verde N° 27: Mauten",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.4334579320778,
+      "longitude": -73.43284070386702
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-28",
+    "nombre": "Punto verde N° 28: Comunitario",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.38653990185841,
+      "longitude": -73.44941191707468
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-29",
+    "nombre": "Punto verde N° 29: Escuela Los Pinos",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.38811564921988,
+      "longitude": -73.43276966613996
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-30",
+    "nombre": "Punto verde N° 30: Punta Tane",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.40650393438203,
+      "longitude": -73.43683341083619
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-31",
+    "nombre": "Punto verde N° 31: Cescof",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.41619819162252,
+      "longitude": -73.29963708795466
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-32",
+    "nombre": "Punto verde N° 32: Escuela San Francisco",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": [
+      "Botellas plásticas",
+      "Latas de aluminio",
+      "Vidrio",
+      "Papel",
+      "Cartón",
+      "Residuos orgánicos"
+    ],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.42035610515078,
+      "longitude": -73.30539492921402
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-33",
+    "nombre": "Punto verde N° 33: Comunitario",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.42088625092509,
+      "longitude": -73.30585490464163
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-34",
+    "nombre": "Punto verde N° 34: Comunitario",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.41627763034336,
+      "longitude": -73.30787202973063
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-35",
+    "nombre": "Punto verde N° 35: Comunitario",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.45714612030203,
+      "longitude": -73.33038406025301
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-36",
+    "nombre": "Punto verde N° 36: Posta",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.45812320028529,
+      "longitude": -73.33117523096995
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-37",
+    "nombre": "Punto verde N° 37: Escuela",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.45771052728855,
+      "longitude": -73.32768310380675
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-38",
+    "nombre": "Punto verde N° 38: Comunitario",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.51075003344328,
+      "longitude": -73.26625720779937
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-39",
+    "nombre": "Punto verde N° 39: Posta",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.50982835399567,
+      "longitude": -73.26625769716425
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-40",
+    "nombre": "Punto verde N° 40: Delegación municipal",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.51066549120326,
+      "longitude": -73.26509850826776
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-41",
+    "nombre": "Punto verde N° 41: Escuela",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.51202837179366,
+      "longitude": -73.26309108612061
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-42",
+    "nombre": "Punto verde N° 42: Escuela",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": [
+      "Botellas plásticas",
+      "Latas de aluminio",
+      "Vidrio",
+      "Papel",
+      "Cartón",
+      "Residuos orgánicos"
+    ],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.60066443574595,
+      "longitude": -73.29921594453134
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-43",
+    "nombre": "Punto verde N° 43: Posta",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.60092775939373,
+      "longitude": -73.29890778294549
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-44",
+    "nombre": "Punto verde N° 44: Comunitario",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.60066299187004,
+      "longitude": -73.29837321773141
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-45",
+    "nombre": "Punto verde N° 45: Apao",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.60871216083516,
+      "longitude": -73.26896320193804
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-46",
+    "nombre": "Punto verde N° 46: Escuela",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.60229927080605,
+      "longitude": -73.20967655391483
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-47",
+    "nombre": "Punto verde N° 47: Escuela",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.59671564995541,
+      "longitude": -73.22350968202156
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-48",
+    "nombre": "Punto verde N° 48: Comunitario",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.59112341042114,
+      "longitude": -73.2257451233167
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-49",
+    "nombre": "Punto verde N° 49: Comunitario",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.626355257841,
+      "longitude": -73.29868861962994
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-50",
+    "nombre": "Punto verde N° 50: Chequian",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.57780277581839,
+      "longitude": -73.40284209047394
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-51",
+    "nombre": "Punto verde N° 51: Escuela Eliana Triviño",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.56949328876112,
+      "longitude": -73.41772325550839
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-52",
+    "nombre": "Punto verde N° 52: Escuela",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio", "Papel", "Cartón"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.53912339990514,
+      "longitude": -73.42437587906564
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-53",
+    "nombre": "Punto verde N° 53: El Tránsito",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "materiales": ["Botellas plásticas", "Latas de aluminio", "Vidrio"],
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.42708438950142,
+      "longitude": -73.34103866558407
+    },
+    "ubicacionConfirmada": true
+  },
+  {
+    "id": "pv-mirador",
+    "nombre": "Punto verde Mirador",
+    "categoriaId": "puntos-verdes",
+    "descripcion": "Punto verde de la comuna de Quinchao para dejar residuos reciclables.",
+    "destacado": false,
+    "coordenadas": {
+      "latitude": -42.46629212016157,
+      "longitude": -73.50664240045771
+    },
+    "ubicacionConfirmada": true
+  }
+]

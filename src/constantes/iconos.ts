@@ -25,6 +25,7 @@ import {
   MessageCircle,
   Palette,
   PartyPopper,
+  Recycle,
   Phone,
   Sailboat,
   Search,
@@ -73,6 +74,7 @@ export const ICONOS = {
   artesania: Palette,
   fiestasEventos: PartyPopper,
   transporte: Bus,
+  puntosVerdes: Recycle,
 };
 
 export type NombreIcono = keyof typeof ICONOS;

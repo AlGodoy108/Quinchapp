@@ -153,6 +153,15 @@ export function enlacesContacto(contacto: Contacto | undefined): EnlaceContacto[
   return enlaces;
 }
 
+// Segunda línea de las filas y del globo del mapa: qué recibe un punto verde, o el horario
+export function lineaSecundaria(lugar: Lugar) {
+  const materiales = (lugar.materiales ?? []).filter((material) => textoONada(material));
+  if (materiales.length > 0) {
+    return `Recibe: ${materiales.join(', ')}`;
+  }
+  return textoONada(lugar.horario) ?? TEXTOS_PENDIENTES.horario;
+}
+
 // Mensajes que se muestran en lugar del dato faltante (iguales al Figma)
 export const TEXTOS_PENDIENTES = {
   descripcion: 'Aún no tenemos una descripción de este lugar.',
